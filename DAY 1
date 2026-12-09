@@ -2,7 +2,7 @@ DAY 1
 LEETCODE 283
 move zeros to end 
 
-OPTIMAL 
+OPTIMAL :
      int j = 0 ;
      for(int i = 0 ; i < nums.length;i++){
         if(nums[i] != 0){
@@ -13,11 +13,9 @@ OPTIMAL
             j++;
         }
      }
-BRUTE FORCE
 
-class Solution {
-    public void moveZeroes(int[] nums) {
-        
+BRUTE FORCE:
+ 
         int j = 0;
         if(nums.length >1){
         for(int i = 0 ; i < nums.length;i++){
@@ -32,6 +30,28 @@ class Solution {
             j++;
         }
         }
+
+Leetcode 217
+containsDuplicate
+
+brute force:
+     for(int i = 0 ; i < nums.length;i++){
+        for(int j =i+1 ; j < nums.length;j++){
+            if(nums[i] == nums[j]){
+               return true;
+            }
+        }
+     }
+     return false;
+
+optimal :
+     HashSet<Integer> set = new HashSet<>();
+     for(int i =0 ; i < nums.length; i ++){
+        if(set.contains(nums[i])){
+            return true;
+        }
+        set.add(nums[i]);
+     }
+     return false;
+
         
-    }
-}
