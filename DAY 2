@@ -25,3 +25,33 @@ class Solution {
     }
 
 }
+MISSING NUMBER 
+
+        int sum = 0 ;
+        int n = nums.length;
+        for(int num : nums){
+            sum += num;
+        }
+        int o = (n*(n+1))/2;
+        int res = o - sum;
+
+        return res;
+LEETCODE 128
+LONGEST 
+
+       int max = 0 ;
+        HashSet<Integer> set = new HashSet<>();
+        for(int num : nums){
+            set.add(num);
+        }
+        for(int a :  set ){
+            int sum = 1;
+            if(!set.contains(a-1)){
+            while(set.contains(a+1)){
+                sum++;
+                a++;
+            }
+            }
+            max = Math.max(max , sum);
+        }
+        return max;
