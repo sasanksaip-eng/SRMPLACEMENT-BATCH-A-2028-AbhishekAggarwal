@@ -1,0 +1,24 @@
+DAY 3
+
+ROTATE STRING
+OPTIMAL
+       if(s.length() != goal.length()){
+        return false;
+       }
+        String a = s+s;
+
+        if(a.contains(goal)){
+            return true;
+        }
+      return false;
+
+BRUTEFORCE
+     String  res="";
+     for(int i =0; i < s.length(); i++){
+       res = s.substring(i) + s.substring(0,i);
+        if(res.equals(goal)){
+            return true;
+        }
+     }
+
+     return false;
