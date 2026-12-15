@@ -1,0 +1,35 @@
+RECURSSION
+1)
+LEETCODE 70
+DP -
+class Solution {
+    public int climbStairs(int n) {
+     if(n <= 2){
+        return n;
+     }
+     int[] s = new int[n+1];
+     s[1] = 1;
+     s[2] = 2;
+     for(int i = 3; i <= n ;i++){
+        s[i] = s[i-1] + s[i-2];
+     }
+     return s[n];
+    }
+}
+
+2)
+class Solution {
+    public int rob(int[] nums) {
+    return robOf(nums , 0);
+    
+    }
+    static int robOf(int[] nums , int index){
+        if(index >= nums.length) return 0;
+
+        int pick0 = nums[index] + robOf(nums,index+2);
+        int pick1 = robOf(nums,index+1);
+
+        return Math.max(pick0,pick1);
+    }
+}
+
