@@ -17,3 +17,58 @@ class Solution {
         tr(root.right , list);
     }
 }
+
+Leetcode 94
+
+
+class Solution {
+    public List<Integer> inorderTraversal(TreeNode root) {
+    List<Integer> list = new ArrayList<>();
+    tr(root , list);
+    return list;
+    }
+    public static void tr(TreeNode root , List<Integer> list){
+        if(root == null ){
+            return ;
+        }
+       tr(root.left,list);
+        list.add(root.val);
+        tr(root.right , list);
+    }
+}
+
+LEETCODE 104
+
+class Solution {
+    public List<Integer> postorderTraversal(TreeNode root) {
+     List<Integer> list = new ArrayList<>();
+     tr(root , list);
+     return list;
+    }
+    static void tr(TreeNode root , List<Integer> list){
+        if(root == null){
+            return;
+        }
+        tr(root.left , list);
+        tr(root.right , list);
+        list.add(root.val);
+    }
+}
+
+LEETCODE 100
+
+
+class Solution {
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+        if(p == null && q == null){
+            return true;
+        }
+        if(p == null || q == null){
+            return false;
+        }
+        if(p.val != q.val){
+            return false;
+        }
+        return isSameTree(p.left, q.left) && isSameTree(p.right,q.right);
+    }
+}
