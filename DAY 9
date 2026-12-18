@@ -1,0 +1,53 @@
+LEETCODE 200
+
+class Solution {
+    public int numIslands(char[][] grid) {
+        int count = 0;
+        int m = grid.length;
+        int n = grid[0].length;
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (grid[i][j] == '1') {
+                    count++;
+                    g(grid, i, j);}} }
+        return count;
+    }
+    public static void g(char[][] grid, int i, int j) {
+        if (i < 0 || j < 0 || i >= grid.length || j >= grid[0].length) {
+            return; }
+         if (grid[i][j] == '0') {
+            return; }
+
+        grid[i][j] = '0';
+
+        g(grid, i - 1, j);
+        g(grid, i, j - 1);
+        g(grid, i + 1, j);
+        g(grid, i, j + 1);
+
+    }
+}
+
+LEETCODE 733
+
+class Solution {
+    public int[][] floodFill(int[][] image, int sr, int sc, int color) {
+        int m = image.length;
+        int n = image[0].length;
+        int c = image[sr][sc];
+                if(c == color){
+              return image; }
+                g(image , sr, sc , c,color);
+                return image;
+                  }
+    void g(int[][] image , int i , int j , int c , int color){
+        if(i < 0 || j < 0 || i >= image.length || j >= image[0].length){
+            return ; }
+        if(image[i][j] != c){
+            return;}
+        if(image[i][j] == c){
+            image[i][j] = color; }
+          g(image , i-1 , j , c, color);
+          g(image , i , j-1 , c, color);
+          g(image , i+1 , j , c , color);
+          g(image , i , j+1 , c , color);}}
